@@ -71,7 +71,31 @@
     footer{margin:50px 0; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between}
     .social-icons a{color:var(--text); text-decoration:none}
     .social-icons a:hover{color:var(--link)}
+    .exp-box{background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden}
+    .exp-tabs{display:none}
+    .exp-panel{padding:28px 32px}
+    .exp-date{font-size:13px; font-weight:600; color:var(--brand); margin-bottom:6px}
+    .exp-panel h3{font-size:22px; line-height:1.25; margin:0 0 6px}
+    .exp-where{font-size:14px; line-height:1.5; color:var(--muted)}
+    .exp-panel ul{list-style:none; padding:0; margin:20px 0 0}
+    .exp-panel li{position:relative; padding-left:20px; margin:0 0 14px; line-height:1.65}
+    .exp-panel li:last-child{margin-bottom:0}
+    .exp-panel li::before{content:""; position:absolute; left:2px; top:.68em; width:6px; height:6px; border-radius:50%; background:var(--brand)}
+    .exp-panel li strong{color:var(--brand)}
+    .exp-box.ready{display:grid; grid-template-columns:280px 1fr}
+    .ready .exp-tabs{display:flex; flex-direction:column; background:var(--chip); border-right:1px solid var(--line)}
+    .exp-tab{flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:18px 20px; text-align:left; font:inherit; color:var(--muted); background:none; border:0; border-bottom:1px solid var(--line); cursor:pointer}
+    .exp-tab:last-child{border-bottom:0}
+    .exp-tab:hover{color:var(--text)}
+    .exp-tab:focus-visible{outline:2px solid var(--brand); outline-offset:-2px}
+    .exp-tab[aria-selected="true"]{background:var(--card); color:var(--text); box-shadow:inset 4px 0 0 var(--brand)}
+    .exp-tab-role{font-size:15px; font-weight:700}
+    .exp-tab-org,.exp-tab-date{font-size:12px; color:var(--muted)}
+    .ready .exp-panels{display:grid; min-width:0}
+    .ready .exp-panel{grid-area:1/1; visibility:hidden}
+    .ready .exp-panel.active{visibility:visible}
     @media (max-width:900px){ .hero{grid-template-columns:1fr; align-items:center;} .container{padding:20px 16px} .hero{padding:16px} .grid{grid-template-columns:1fr} .edu{grid-template-columns:1fr} .edu .right{text-align:left} nav{flex-wrap:wrap; justify-content:center;} }
+    @media (max-width:700px){ .exp-box.ready{grid-template-columns:1fr} .ready .exp-tabs{border-right:0; border-bottom:1px solid var(--line)} .exp-tab{padding:12px 18px} .exp-tab-org{display:none} .exp-panel{padding:22px 18px} .ready .exp-panel{display:none} .ready .exp-panel.active{display:block} }
   </style>
 </head>
 <body>
@@ -150,41 +174,54 @@
 
     <section id="experience">
       <h2>Research Experience</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="row" style="justify-content:space-between">
-            <strong>Research Scientist Intern</strong>
-            <span class="mono">May 2026 – Aug 2026</span>
-          </div>
-          <div class="mono">Meta · Menlo Park, CA</div>
-          <ul>
+      <div class="exp-box" id="exp-box">
+        <div class="exp-tabs" role="tablist" aria-label="Research experience">
+          <button class="exp-tab" type="button" role="tab" id="exp-tab-meta" aria-controls="exp-meta" aria-selected="true">
+            <span class="exp-tab-role">Research Scientist Intern</span>
+            <span class="exp-tab-org">Meta</span>
+            <span class="exp-tab-date">May 2026 – Aug 2026</span>
+          </button>
+          <button class="exp-tab" type="button" role="tab" id="exp-tab-asu" aria-controls="exp-asu" aria-selected="false" tabindex="-1">
+            <span class="exp-tab-role">Graduate Research Associate</span>
+            <span class="exp-tab-org">Arizona State University</span>
+            <span class="exp-tab-date">Jan 2025 – Present</span>
+          </button>
+          <button class="exp-tab" type="button" role="tab" id="exp-tab-more" aria-controls="exp-more" aria-selected="false" tabindex="-1">
+            <span class="exp-tab-role">MORE Research Program</span>
+            <span class="exp-tab-org">Arizona State University</span>
+            <span class="exp-tab-date">Jan 2025 – May 2025</span>
+          </button>
+        </div>
+        <div class="exp-panels">
+          <article class="exp-panel active" role="tabpanel" id="exp-meta" aria-labelledby="exp-tab-meta">
+            <div class="exp-date">May 2026 – Aug 2026</div>
+            <h3>Research Scientist Intern</h3>
+            <div class="exp-where">Meta · Menlo Park, CA</div>
+            <ul>
             <li>Formulated a meta‑evaluation framework (distributional coverage, behavioral faithfulness, production outcome correlation, reproducibility) to quantify the reliability of LLM user simulators.</li>
             <li>Designed persona‑based user simulators for multi‑turn conversations, systematically resolving failure modes in legacy baseline methods and improving user simulator reliability by <strong>35%</strong>.</li>
             <li>Built an autonomous agent optimization loop via Meta‑Harness using high‑fidelity synthetic user simulators to iteratively refine agent reasoning policies, achieving a <strong>10% improvement</strong> over baselines.</li>
           </ul>
-        </article>
-        <article class="card">
-          <div class="row" style="justify-content:space-between">
-            <strong>Graduate Research Associate</strong>
-            <span class="mono">Jan 2025 – Present</span>
-          </div>
-          <div class="mono">School of Computing & AI, Arizona State University · Mentor: Prof. Subbarao Kambhampati</div>
-          <ul>
+          </article>
+          <article class="exp-panel" role="tabpanel" id="exp-asu" aria-labelledby="exp-tab-asu">
+            <div class="exp-date">Jan 2025 – Present</div>
+            <h3>Graduate Research Associate</h3>
+            <div class="exp-where">School of Computing & AI, Arizona State University · Mentor: Prof. Subbarao Kambhampati</div>
+            <ul>
             <li>Investigating reasoning abilities via fine‑tuning and RL‑based training of LLMs.</li>
             <li>Developing efficient inference methods that reduce the deployment cost of LLMs.</li>
           </ul>
-        </article>
-        <article class="card">
-          <div class="row" style="justify-content:space-between">
-            <strong>Master’s Opportunity for Research in Engineering (MORE)</strong>
-            <span class="mono">Jan 2025 – May 2025</span>
-          </div>
-          <div class="mono">Arizona State University · Mentor: Dr. Heewook Lee</div>
-          <ul>
+          </article>
+          <article class="exp-panel" role="tabpanel" id="exp-more" aria-labelledby="exp-tab-more">
+            <div class="exp-date">Jan 2025 – May 2025</div>
+            <h3>Master’s Opportunity for Research in Engineering (MORE)</h3>
+            <div class="exp-where">Arizona State University · Mentor: Dr. Heewook Lee</div>
+            <ul>
             <li>Fine‑tuned <strong>RITA</strong> (protein LM) to generate candidate TCR sequences for epitopes with no known binders.</li>
             <li>Produced high‑quality TCRs with strong predicted binding affinity, indicating potential for novel immunotherapies.</li>
           </ul>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -321,6 +358,29 @@
   <script>
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
+
+    const expBox = document.getElementById('exp-box');
+    if (expBox) {
+      const tabs = [...expBox.querySelectorAll('.exp-tab')];
+      const show = (tab) => tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
+      });
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', (e) => {
+          const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          show(next);
+          next.focus();
+        });
+      });
+      expBox.classList.add('ready');
+    }
   </script>
 
   <script type="application/ld+json">
